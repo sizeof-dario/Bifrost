@@ -19,9 +19,9 @@ SECTIONS
         *(.text)
         . = ALIGN(0x200);
         __BOOT2_END = .;
-    }
+    } = 0x0000
 
-    # . = ALIGN(0x10);
+    /* . = ALIGN(0x10); */
     .bss : {
         __BSS_START = .;
         *(.bss) 
