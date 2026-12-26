@@ -57,6 +57,5 @@ dkms.conf
 # build
 build/
 
-# other stuff
-*.png
-old_*
+# temporary
+old/

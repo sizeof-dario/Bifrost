@@ -7,9 +7,4 @@
 
 void bioscall(uint8_t intv, struct registers* regs);
 
-static void test()
-{
-    
-}
-
 #endif // BOOT_BIOSCALL_H

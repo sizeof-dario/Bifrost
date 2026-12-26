@@ -1,7 +1,6 @@
 #ifndef BOOT_BOOT_H
 #define BOOT_BOOT_H 1
 
-#include <stdbool.h>
 #include <stdint.h>
 
 #include "bioscall.h"
@@ -24,6 +23,15 @@ static inline __attribute__((always_inline))
 void outb(uint16_t port, uint8_t value)
 {
     asm volatile("outb %b0, %w1" : : "a" (value), "Nd" (port));
+}
+
+/*
+    Delay op
+*/
+static inline __attribute__((always_inline))
+void io_delay(void)
+{
+    outb(0x80, 0);
 }
 
 /*
@@ -71,6 +79,6 @@ uint16_t readw_fs(uint16_t offset)
 
 
 /* a20.c */
-bool a20_enable();
+uint16_t a20_enable(void);
 
 #endif // BOOT_BOOT_H
