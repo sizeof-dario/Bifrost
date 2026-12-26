@@ -94,9 +94,56 @@ static uint16_t a20_wait_status_can_read(void)
     return times;
 }
 
+#define COMMAND_DISABLE_KB 0xAD
+
+/*
+    This is part of the comment for the old asm routine equivalent:
+    # This routine currently does NOT:
+    # - Check if the controller is present;
+    # - Empty the data buffer in advance;   
+    # - Handle permanently disabled keyboard.
+*/
 static void a20_kbd(void)
 {
-    // ...
+    uint8_t value;
+
+    // Disable interrupts
+    uint32_t eflags;
+    asm volatile(
+        "pushfl     \n\t"
+        "popl   %0  \n\t"
+        "cli" : "=r" (eflags) : : "memory");
+
+    // Disable keyboard
+    if (!a20_wait_status_can_write()) goto ret;
+    outb(PORT_KBC_COMMAND, 0xAD);
+
+    // Read controller output port
+    if (!a20_wait_status_can_write()) goto ret_kb;
+    outb(PORT_KBC_COMMAND, 0xD0);
+    if (!a20_wait_status_can_read()) goto ret_kb;
+    value = inb(PORT_KBC_DATA);
+
+    // Set A20 line bit
+    value |= 0b00000010;
+
+    // Update the output port
+    if (!a20_wait_status_can_write()) goto ret_kb;
+    outb(PORT_KBC_COMMAND, 0xD1);
+    if (!a20_wait_status_can_write()) goto ret_kb;
+    outb(PORT_KBC_DATA, value);
+
+    // Re-enable keyboard
+ret_kb:
+    if (!a20_wait_status_can_write()) goto ret;
+    outb(PORT_KBC_COMMAND, 0xAE);
+    a20_wait_status_can_write();
+
+ret:
+    // Restore flags 
+    asm volatile(
+        "pushl  %0  \n\t"
+        "popfl" : : "r" (eflags) : "memory");
 }
 
 static void a20_fast(void)
