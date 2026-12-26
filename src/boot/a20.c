@@ -151,7 +151,7 @@ static void a20_fast(void)
     struct registers regs = { 0 };
     regs.ax = 0x2403;
     bioscall(0x15, &regs);
-    if (regs.eflags.CF || regs.ah || (regs.bx & 0x0002)) return;
+    if (regs.eflags.CF || regs.ah || !(regs.bx & 0x0002)) return;
     uint8_t value = inb(0x92);
     value |= 0x02;
     value &= 0xFE;
