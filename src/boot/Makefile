@@ -8,7 +8,7 @@ DEST_DIR ?= ../../build/boot
 
 # Compiler flags
 #
-# -m16: tell GCC to compiler 32-bit code for 16-bit architecture
+# -m16: tell GCC to compile 32-bit code for 16-bit architecture
 # -ffreestanding: 
 #		tell GCC not to assume an OS or the libc are present
 # -MD: 	tell GCC to generate dependency files for headers
@@ -22,6 +22,13 @@ CC_FLAGS = -m16 -ffreestanding -MD -MP -O0 -c
 AS_FLAGS =
 
 # Linker flags
+#
+# -T boot.ld:
+#		tell the linker to use "boot.ld" as linker script
+# -Map=${DEST_DIR}/boot.map:
+#		tell the linker to generate a linker map with provided path/name
+# --orphan-handling=error:
+#		tell the linker to treat orphan sections as errors
 LD_FLAGS = -T boot.ld -Map=${DEST_DIR}/boot.map --orphan-handling=error
 
 OBJECTS = ${DEST_DIR}/boot.o 		\
@@ -49,4 +56,3 @@ ${DEST_DIR}:
 
 clean:
 	rm -f ${OBJECTS} ${DEPENDENCIES} ${DEST_DIR}/boot.*
-
