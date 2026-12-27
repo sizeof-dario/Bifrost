@@ -5,7 +5,7 @@ SECTIONS
     . = 0x7C00;
 
     .text : {    
-        build/boot.o(.text)
+        */boot.o(.text)
     }
 
     .data : { 
