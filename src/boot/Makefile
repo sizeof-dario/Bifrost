@@ -1,8 +1,8 @@
 .PHONY: all clean
 
-CC = ~/opt/cross/bin/i686-elf-gcc
-AS = ~/opt/cross/bin/i686-elf-as
-LD = ~/opt/cross/bin/i686-elf-ld
+CC := ~/opt/cross/bin/i686-elf-gcc
+AS := ~/opt/cross/bin/i686-elf-as
+LD := ~/opt/cross/bin/i686-elf-ld
 
 DEST_DIR ?= ../../build/boot
 
@@ -16,10 +16,10 @@ DEST_DIR ?= ../../build/boot
 #	   	headers change)
 # -O0: 	tell GCC to disable optimizations
 # -c: 	tell GCC to only compile and not attempt linking
-CC_FLAGS = -m16 -ffreestanding -MD -MP -O0 -c
+CC_FLAGS := -m16 -ffreestanding -MD -MP -O0 -c
 
 # Assembler flags
-AS_FLAGS =
+AS_FLAGS :=
 
 # Linker flags
 #
@@ -29,14 +29,14 @@ AS_FLAGS =
 #		tell the linker to generate a linker map with provided path/name
 # --orphan-handling=error:
 #		tell the linker to treat orphan sections as errors
-LD_FLAGS = -T boot.ld -Map=${DEST_DIR}/boot.map --orphan-handling=error
+LD_FLAGS := -T boot.ld -Map=${DEST_DIR}/boot.map --orphan-handling=error
 
-OBJECTS = ${DEST_DIR}/boot.o 		\
-		  ${DEST_DIR}/bioscall.o	\
-		  ${DEST_DIR}/boot2.o 		\
-		  ${DEST_DIR}/a20.o
+OBJECTS :=  ${DEST_DIR}/boot.o 		\
+		  	${DEST_DIR}/bioscall.o	\
+		  	${DEST_DIR}/boot2.o 	\
+		  	${DEST_DIR}/a20.o
 
-DEPENDENCIES = ${patsubst %.o,%.d,${OBJECTS}}
+DEPENDENCIES := ${patsubst %.o,%.d,${OBJECTS}}
 
 all: ${DEST_DIR}/boot.bin
 
