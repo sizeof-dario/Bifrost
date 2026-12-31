@@ -1,10 +1,8 @@
+ifeq (${MAKELEVEL},0)
+${error ${abspath ${lastword ${MAKEFILE_LIST}}} cannot be run directly}
+endif
+
 .PHONY: all clean
-
-CC := ~/opt/cross/bin/i686-elf-gcc
-AS := ~/opt/cross/bin/i686-elf-as
-LD := ~/opt/cross/bin/i686-elf-ld
-
-DEST_DIR ?= ../../build/boot
 
 # Compiler flags
 #
@@ -16,10 +14,10 @@ DEST_DIR ?= ../../build/boot
 #	   	headers change)
 # -O0: 	tell GCC to disable optimizations
 # -c: 	tell GCC to only compile and not attempt linking
-CC_FLAGS := -m16 -ffreestanding -MD -MP -O0 -c
+XCC_FLAGS := -m16 -ffreestanding -MD -MP -O0 -c
 
 # Assembler flags
-AS_FLAGS :=
+XAS_FLAGS :=
 
 # Linker flags
 #
@@ -29,30 +27,30 @@ AS_FLAGS :=
 #		tell the linker to generate a linker map with provided path/name
 # --orphan-handling=error:
 #		tell the linker to treat orphan sections as errors
-LD_FLAGS := -T boot.ld -Map=${DEST_DIR}/boot.map --orphan-handling=error
+XLD_FLAGS := -T boot.ld -Map=${BUILDDIR}/boot.map --orphan-handling=error
 
-OBJECTS :=  ${DEST_DIR}/boot.o 		\
-		  	${DEST_DIR}/bioscall.o	\
-		  	${DEST_DIR}/boot2.o 	\
-		  	${DEST_DIR}/a20.o
+OBJECTS :=  ${BUILDDIR}/boot.o 		\
+		  	${BUILDDIR}/bioscall.o	\
+		  	${BUILDDIR}/boot2.o 	\
+		  	${BUILDDIR}/a20.o
 
 DEPENDENCIES := ${patsubst %.o,%.d,${OBJECTS}}
 
-all: ${DEST_DIR}/boot.bin
+all: ${BUILDDIR}/boot.bin
 
 -include ${DEPENDENCIES}
 
-${DEST_DIR}/boot.bin: ${OBJECTS} ${LD} boot.ld Makefile | ${DEST_DIR}
-	${LD} ${LD_FLAGS} ${OBJECTS} -o $@
+${BUILDDIR}/boot.bin: ${OBJECTS} ${XLD} boot.ld Makefile | ${BUILDDIR}
+	${XLD} ${XLD_FLAGS} ${OBJECTS} -o $@
 
-${DEST_DIR}/%.o: %.S ${AS} Makefile | ${DEST_DIR}
-	${AS} ${AS_FLAGS} $< -o $@
+${BUILDDIR}/%.o: %.S ${XAS} Makefile | ${BUILDDIR}
+	${XAS} ${XAS_FLAGS} $< -o $@
 
-${DEST_DIR}/%.o: %.c ${CC} Makefile | ${DEST_DIR}
-	${CC} ${CC_FLAGS} $< -o $@
+${BUILDDIR}/%.o: %.c ${XCC} Makefile | ${BUILDDIR}
+	${XCC} ${XCC_FLAGS} $< -o $@
 
-${DEST_DIR}:
+${BUILDDIR}:
 	mkdir -p $@
 
 clean:
-	rm -f ${OBJECTS} ${DEPENDENCIES} ${DEST_DIR}/boot.*
+	rm -f ${OBJECTS} ${DEPENDENCIES} ${BUILDDIR}/boot.*
