@@ -29,6 +29,12 @@ XAS_FLAGS :=
 #		tell the linker to treat orphan sections as errors
 XLD_FLAGS := -T boot.ld -Map=${BUILDDIR}/boot.map --orphan-handling=error
 
+# Objcopy flags
+#
+# -O binary:
+#		tell objcopy to produce a flat binary
+XOC_FLAGS := -O binary	
+
 OBJECTS :=  ${BUILDDIR}/boot.o 		\
 		  	${BUILDDIR}/bioscall.o	\
 		  	${BUILDDIR}/boot2.o 	\
@@ -40,7 +46,10 @@ all: ${BUILDDIR}/boot.bin
 
 -include ${DEPENDENCIES}
 
-${BUILDDIR}/boot.bin: ${OBJECTS} ${XLD} boot.ld Makefile | ${BUILDDIR}
+${BUILDDIR}/boot.bin: ${BUILDDIR}/boot.elf ${XOC} Makefile | ${BUILDDIR}
+	${XOC} ${XOC_FLAGS} $< $@
+
+${BUILDDIR}/boot.elf: ${OBJECTS} ${XLD} boot.ld Makefile | ${BUILDDIR}
 	${XLD} ${XLD_FLAGS} ${OBJECTS} -o $@
 
 ${BUILDDIR}/%.o: %.S ${XAS} Makefile | ${BUILDDIR}

@@ -4,14 +4,16 @@ export PROJECTDIR := ${CURDIR}
 export BUILDDIR := ${PROJECTDIR}/build
 
 # Cross-tools
-export XCC := ~/opt/cross/bin/i686-elf-gcc
-export XAS := ~/opt/cross/bin/i686-elf-as
-export XLD := ~/opt/cross/bin/i686-elf-ld
+XPATH := ~/opt/cross/bin
+export XCC := ${XPATH}/i686-elf-gcc
+export XAS := ${XPATH}/i686-elf-as
+export XLD := ${XPATH}/i686-elf-ld
+export XOC := ${XPATH}/i686-elf-objcopy
 QM := qemu-system-i386
 
 all: ${BUILDDIR}/boot.bin
 
-${BUILDDIR}/boot.bin: FORCE | ${XCC} ${XLD} ${XAS}
+${BUILDDIR}/boot.bin: FORCE | ${XCC} ${XLD} ${XAS} ${XOC}
 	${MAKE} -C src/boot $@
 
 run: ${BUILDDIR}/boot.bin
@@ -23,7 +25,7 @@ gdb: ${BUILDDIR}/boot.bin
 clean:
 	${MAKE} -C src/boot $@
 
-${XCC} ${XLD} ${XAS} &:
+${XCC} ${XLD} ${XAS} ${XOC} &:
 	bash setup.sh
 
 FORCE:

@@ -1,4 +1,4 @@
-OUTPUT_FORMAT("binary")
+# OUTPUT_FORMAT("binary")
 
 SECTIONS
 {
@@ -30,7 +30,7 @@ SECTIONS
     }
     
     /DISCARD/ : {
-        *(.comment)
+        *(.comment .got .got.plt .rel.got .iplt .rel.iplt .igot.plt)
 	}
 
     ASSERT(. <= 0xFFFF, "Bootloader too big!")
