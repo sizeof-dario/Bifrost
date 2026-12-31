@@ -1,4 +1,4 @@
-.PHONY: all run clean
+.PHONY: all run gdb clean
 
 export PROJECTDIR := ${CURDIR}
 export BUILDDIR := ${PROJECTDIR}/build
@@ -16,6 +16,9 @@ ${BUILDDIR}/boot.bin: FORCE | ${XCC} ${XLD} ${XAS}
 
 run: ${BUILDDIR}/boot.bin
 	${QM} -drive file=$<,format=raw,index=0,media=disk -monitor stdio
+
+gdb: ${BUILDDIR}/boot.bin
+	${QM} -drive file=$<,format=raw,index=0,media=disk -nographic -s -S
 
 clean:
 	${MAKE} -C src/boot $@

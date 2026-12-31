@@ -23,7 +23,7 @@ XAS_FLAGS :=
 #
 # -T boot.ld:
 #		tell the linker to use "boot.ld" as linker script
-# -Map=${DEST_DIR}/boot.map:
+# -Map=${BUILDDIR}/boot.map:
 #		tell the linker to generate a linker map with provided path/name
 # --orphan-handling=error:
 #		tell the linker to treat orphan sections as errors
