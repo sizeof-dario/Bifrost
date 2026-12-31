@@ -18,7 +18,7 @@ run: ${BUILDDIR}/boot.bin
 	${QM} -drive file=$<,format=raw,index=0,media=disk -monitor stdio
 
 gdb: ${BUILDDIR}/boot.bin
-	${QM} -drive file=$<,format=raw,index=0,media=disk -nographic -s -S
+	${QM} -drive file=$<,format=raw,index=0,media=disk -monitor stdio -s -S
 
 clean:
 	${MAKE} -C src/boot $@
