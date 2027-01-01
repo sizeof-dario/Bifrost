@@ -28,6 +28,16 @@ SECTIONS
         . = ALIGN(0x10);
         __BSS_END = .;
     }
+
+    /* debug sections */
+    .debug_line     0 : { *(.debug_line) }
+    .debug_info     0 : { *(.debug_info) }
+    .debug_aranges  0 : { *(.debug_aranges) }
+    .debug_macro    0 : { *(.debug_macro) }
+    .debug_line_str 0 : { *(.debug_line_str) }
+    .debug_frame    0 : { *(.debug_frame) }
+    .debug_abbrev   0 : { *(.debug_abbrev) }
+    .debug_str      0 : { *(.debug_str) }
     
     /DISCARD/ : {
         *(.comment .got .got.plt .rel.got .iplt .rel.iplt .igot.plt)

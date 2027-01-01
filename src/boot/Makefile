@@ -13,11 +13,14 @@ endif
 # -MP: 	tell GCC to generate empty rules for headers (needed to avoid errors if
 #	   	headers change)
 # -O0: 	tell GCC to disable optimizations
+# -g3:  request debugging information to GCC with extra informations
 # -c: 	tell GCC to only compile and not attempt linking
-XCC_FLAGS := -m16 -ffreestanding -MD -MP -O0 -c
+XCC_FLAGS := -m16 -ffreestanding -MD -MP -O0 -g3 -c
 
 # Assembler flags
-XAS_FLAGS :=
+#
+# -g:   request debugging information to AS
+XAS_FLAGS := -g
 
 # Linker flags
 #
